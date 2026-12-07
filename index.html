@@ -227,6 +227,31 @@ footer .disc{border-top:1px solid rgba(128,128,128,.4);padding-top:14px;opacity:
     </svg>
   </div>
 
+  <section id="today" hidden style="padding-block:28px 0">
+    <div class="wrap">
+      <div class="today-head"><div><div class="eyebrow">오늘의 미륵사</div><h2 style="margin:4px 0 0">도량의 하루</h2></div>
+        <div class="today-nav"><button type="button" id="tPrev" aria-label="이전 사진">&larr;</button><button type="button" id="tNext" aria-label="다음 사진">&rarr;</button></div></div>
+      <div class="today-track" id="todayTrack" tabindex="0" aria-label="오늘의 미륵사 사진"></div>
+    </div>
+  </section>
+  <style>
+  .today-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+  .today-nav{display:flex;gap:8px}.today-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.1rem;cursor:pointer}
+  .today-nav button:disabled{opacity:.35;cursor:default}
+  .today-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
+  .today-track::-webkit-scrollbar{display:none}
+  .today-item{scroll-snap-align:start;margin:0;position:relative;aspect-ratio:4/3;max-height:560px;overflow:hidden;border-radius:12px;background:var(--line)}
+  .today-item img{width:100%;height:100%;object-fit:cover;display:block}
+  .today-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+  .today-item time{display:block;font-size:.85rem;opacity:.85;margin-bottom:2px}
+  .today-item p{margin:0;font-size:1.05rem;line-height:1.5}
+  </style>
+  <script src="today.js"></script>
+  <script>(function(){var L=window.MIREUKSA_TODAY||[];if(!L.length)return;var s=document.getElementById('today'),t=document.getElementById('todayTrack'),p=document.getElementById('tPrev'),n=document.getElementById('tNext');
+  L.forEach(function(x){var f=document.createElement('figure');f.className='today-item';var im=document.createElement('img');im.src=x.src;im.alt=x.text||'오늘의 미륵사';im.loading='lazy';var c=document.createElement('figcaption');var d=document.createElement('time');d.textContent=x.date||'';var q=document.createElement('p');q.textContent=x.text||'';c.appendChild(d);c.appendChild(q);f.appendChild(im);f.appendChild(c);t.appendChild(f)});
+  s.hidden=false;function upd(){var i=Math.round(t.scrollLeft/t.clientWidth);p.disabled=i<=0;n.disabled=i>=L.length-1}
+  p.onclick=function(){t.scrollBy({left:-t.clientWidth,behavior:'smooth'})};n.onclick=function(){t.scrollBy({left:t.clientWidth,behavior:'smooth'})};t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,80)});if(L.length<2)p.parentNode.hidden=true;upd()})();</script>
+
   <section id="notice-dongji" data-until="2026-12-23" style="padding-block:28px">
     <div class="wrap">
       <div style="border:2px solid var(--gold);border-radius:12px;padding:22px 24px;display:grid;gap:10px">
