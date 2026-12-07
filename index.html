@@ -245,10 +245,11 @@ footer .disc{border-top:1px solid rgba(128,128,128,.4);padding-top:14px;opacity:
   .today-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
   .today-item time{display:block;font-size:.85rem;opacity:.85;margin-bottom:2px}
   .today-item p{margin:0;font-size:1.05rem;line-height:1.5}
+  @media (max-width:700px){.today-item{aspect-ratio:4/5}}
   </style>
   <script src="today.js"></script>
   <script>(function(){var L=window.MIREUKSA_TODAY||[];if(!L.length)return;var s=document.getElementById('today'),t=document.getElementById('todayTrack'),p=document.getElementById('tPrev'),n=document.getElementById('tNext');
-  L.forEach(function(x){var f=document.createElement('figure');f.className='today-item';var im=document.createElement('img');im.src=x.src;im.alt=x.text||'오늘의 미륵사';im.loading='lazy';var c=document.createElement('figcaption');var d=document.createElement('time');d.textContent=x.date||'';var q=document.createElement('p');q.textContent=x.text||'';c.appendChild(d);c.appendChild(q);f.appendChild(im);f.appendChild(c);t.appendChild(f)});
+  L.forEach(function(x){var f=document.createElement('figure');f.className='today-item';var im=document.createElement('img');im.src=x.src;if(x.pos)im.style.objectPosition=x.pos;im.alt=x.text||'오늘의 미륵사';im.loading='lazy';var c=document.createElement('figcaption');var d=document.createElement('time');d.textContent=x.date||'';var q=document.createElement('p');q.textContent=x.text||'';c.appendChild(d);c.appendChild(q);f.appendChild(im);f.appendChild(c);t.appendChild(f)});
   s.hidden=false;function upd(){var i=Math.round(t.scrollLeft/t.clientWidth);p.disabled=i<=0;n.disabled=i>=L.length-1}
   p.onclick=function(){t.scrollBy({left:-t.clientWidth,behavior:'smooth'})};n.onclick=function(){t.scrollBy({left:t.clientWidth,behavior:'smooth'})};t.addEventListener('scroll',function(){clearTimeout(t._u);t._u=setTimeout(upd,80)});if(L.length<2)p.parentNode.hidden=true;upd()})();</script>
 
